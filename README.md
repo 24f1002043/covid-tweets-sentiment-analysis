@@ -74,6 +74,3 @@ Just another day working from home... -> Positive
 The government failed us in pandemic response... -> Negative
 COVID test came back positive, feeling awful... -> Positive
 ```
-
-The last one is wrong — the model reads "positive" as sentiment rather than a test result.
-A bag-of-words model has no way to catch that.
