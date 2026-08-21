@@ -38,8 +38,8 @@ Held-out test set (`Corona_NLP_test.csv`). No hyperparameter tuning - stock
 
 | Task | Test n | Accuracy | Macro-F1 | Weighted-F1 |
 |---|---|---|---|---|
-| **Binary — Negative vs. Positive** (shipped) | 3,179 | **0.8443** | **0.8443** | **0.8443** |
-| 5-class — Extremely Negative → Extremely Positive | 3,798 | 0.5482 | 0.5577 | 0.5485 |
+| **Binary - Negative vs. Positive** (shipped) | 3,179 | **0.8443** | **0.8443** | **0.8443** |
+| 5-class - Extremely Negative → Extremely Positive | 3,798 | 0.5482 | 0.5577 | 0.5485 |
 
 Per-class, binary:
 
