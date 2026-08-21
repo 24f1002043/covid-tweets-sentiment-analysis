@@ -72,5 +72,4 @@ Vaccines are saving lives during this pandemic!... -> Positive
 I lost my job because of COVID lockdowns... -> Negative
 Just another day working from home... -> Positive
 The government failed us in pandemic response... -> Negative
-COVID test came back positive, feeling awful... -> Positive
 ```
