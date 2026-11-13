@@ -1,47 +1,39 @@
 # COVID-19 Tweet Sentiment Analysis
 
-Binary sentiment classification of COVID-19 tweets - TF-IDF features and logistic
-regression, scoring **84.4% accuracy / 84.4% macro-F1** on a held-out test set of
-3,179 tweets. `python sentiment_analysis.py` regenerates every number below from
-scratch in under a minute.
+Binary sentiment classification of COVID-19 tweets using TF-IDF and logistic regression. Gets 84.4% accuracy and 84.4% macro-F1 on a held-out test set of 3,179 tweets. Running `python sentiment_analysis.py` reproduces all the numbers below in under a minute.
 
-## Project Overview
-Text-classification pipeline over the Corona_NLP tweet corpus: tokenisation, stopword
-removal, lemmatisation, TF-IDF vectorisation, and a logistic-regression classifier.
+## Overview
 
-**Primary task: binary sentiment - Negative vs. Positive.** The dataset's two negative
-grades (`Negative`, `Extremely Negative`) collapse to one class and the two positive
-grades to the other; `Neutral` tweets are excluded, since they take no side in a
-Negative-vs-Positive question.
+Pipeline on the Corona_NLP tweet dataset: tokenization, stopword removal, lemmatization, TF-IDF, logistic regression.
 
-Trained on `Corona_NLP_train.csv`, evaluated only on the held-out `Corona_NLP_test.csv`.
+Main task is Negative vs Positive. `Negative` and `Extremely Negative` are merged into one class, `Positive` and `Extremely Positive` into the other, and `Neutral` tweets are dropped.
 
-## Features
-- Text preprocessing with lemmatization (NLTK)
-- TF-IDF vectorization, unigrams + bigrams, 8,000 features
-- Logistic Regression classifier
-- Model persistence with joblib
+Trained on `Corona_NLP_train.csv`, evaluated only on `Corona_NLP_test.csv`.
+
+- Preprocessing with NLTK lemmatization
+- TF-IDF with unigrams and bigrams, 8,000 features
+- Logistic regression
+- Model saved with joblib
 
 ## Usage
+
 ```bash
 pip install -r requirements.txt
 python sentiment_analysis.py
 ```
-NLTK's `stopwords` and `wordnet` corpora download automatically on first run.
-Verified end to end in a clean virtualenv on Python 3.13 with scikit-learn 1.9
-and pandas 3.0 - the metrics below reproduce exactly.
+
+NLTK `stopwords` and `wordnet` are downloaded on the first run. Tested in a clean virtualenv with Python 3.13, scikit-learn 1.9 and pandas 3.0; the metrics below reproduce exactly.
 
 ## Results
 
-Held-out test set (`Corona_NLP_test.csv`). No hyperparameter tuning - stock
-`LogisticRegression(max_iter=1000)`.
+Test set is `Corona_NLP_test.csv`. No tuning, default `LogisticRegression(max_iter=1000)`.
 
 | Task | Test n | Accuracy | Macro-F1 | Weighted-F1 |
 |---|---|---|---|---|
-| **Binary - Negative vs. Positive** (shipped) | 3,179 | **0.8443** | **0.8443** | **0.8443** |
-| 5-class - Extremely Negative → Extremely Positive | 3,798 | 0.5482 | 0.5577 | 0.5485 |
+| Binary, Negative vs Positive (saved model) | 3,179 | 0.8443 | 0.8443 | 0.8443 |
+| 5-class, Extremely Negative to Extremely Positive | 3,798 | 0.5482 | 0.5577 | 0.5485 |
 
-Per-class, binary:
+Per class, binary:
 
 ```
               precision    recall  f1-score   support
@@ -51,21 +43,13 @@ Per-class, binary:
    macro avg     0.8453    0.8451    0.8443      3179
 ```
 
-The two classes are near-balanced (1,633 / 1,546), so accuracy and macro-F1 coincide here.
+The classes are close to balanced (1,633 / 1,546), so accuracy and macro-F1 are the same.
 
-### Why both numbers are listed
+The 5-class result uses the same pipeline but has to separate `Negative` from `Extremely Negative` and `Positive` from `Extremely Positive`. Most errors are between neighbouring grades, which bag-of-words features can't separate well and which the original labels are inconsistent on. TF-IDF with a linear model stays around 0.55-0.60 on this setup regardless of tuning.
 
-The 5-class row is the same pipeline asked a much harder question- separate `Negative`
-from `Extremely Negative`, and `Positive` from `Extremely Positive`. Almost all of its
-error is between adjacent intensity grades, which are weakly separable from bag-of-words
-features and inconsistently labelled by the original annotators. TF-IDF plus a linear
-model tops out near 0.55–0.60 on that framing regardless of tuning; that is a property of
-the dataset, not of this code.
-
-Both are reported so the headline number is unambiguous about which question it answers.
 `sentiment_model.pkl` is the binary model.
 
-Sample predictions (binary model):
+Sample predictions:
 
 ```
 Vaccines are saving lives during this pandemic!... -> Positive
