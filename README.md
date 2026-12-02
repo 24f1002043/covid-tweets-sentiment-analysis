@@ -28,10 +28,8 @@ NLTK `stopwords` and `wordnet` are downloaded on the first run. Tested in a clea
 
 Test set is `Corona_NLP_test.csv`. No tuning, default `LogisticRegression(max_iter=1000)`.
 
-| Task | Test n | Accuracy | Macro-F1 | Weighted-F1 |
-|---|---|---|---|---|
-| Binary, Negative vs Positive (saved model) | 3,179 | 0.8443 | 0.8443 | 0.8443 |
-| 5-class, Extremely Negative to Extremely Positive | 3,798 | 0.5482 | 0.5577 | 0.5485 |
+- Binary, Negative vs Positive (saved model): accuracy 0.8443, macro-F1 0.8443, weighted-F1 0.8443 on 3,179 test tweets
+- 5-class, Extremely Negative to Extremely Positive: accuracy 0.5482, macro-F1 0.5577, weighted-F1 0.5485 on 3,798 test tweets
 
 Per class, binary:
 
